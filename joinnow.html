@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Survival Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --accent:#00f5d4;
+  --danger:#ff005c;
+  --success:#00ff88;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f0f1a,#1c1c3c);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+/* CARD */
+.container{
+  background:var(--card);
+  width:100%;
+  max-width:500px;
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(0,245,212,0.2);
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1{
+  text-align:center;
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  margin-bottom:30px;
+}
+
+/* INPUTS */
+.input-group{
+  margin-bottom:20px;
+  position:relative;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  outline:none;
+}
+
+input:focus{
+  box-shadow:0 0 10px var(--accent);
+}
+
+.error{
+  font-size:0.8rem;
+  color:var(--danger);
+  margin-top:5px;
+}
+
+.strength{
+  height:6px;
+  border-radius:5px;
+  margin-top:5px;
+  transition:0.3s;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:var(--danger);
+  color:#fff;
+  transform:scale(1.05);
+}
+
+.back-btn{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+  padding:6px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  margin-bottom:15px;
+  transition:0.3s;
+  font-size:0.9rem;
+}
+
+.back-btn:hover{
+  background:var(--accent);
+  color:#000;
+  box-shadow:0 0 10px var(--accent);
+}
+.back-btn{
+  margin-top:15px;   /* Adds space above back button */
+}
+
+/* SUCCESS */
+.success-message{
+  text-align:center;
+  color:var(--success);
+  margin-top:20px;
+  display:none;
+  font-weight:bold;
+  animation: pop 0.5s ease-in-out;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes pop{
+  from{transform:scale(0.8);}
+  to{transform:scale(1);}
+}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+  .container{
+    padding:25px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  
+  <h1>Join Survival Arena</h1>      
+
+  <form id="joinForm">
+
+    <div class="input-group">
+      <input type="text" id="name" placeholder="Full Name">
+      <div class="error" id="nameError"></div>
+    </div>
+
+    <div class="input-group">
+      <input type="number" id="age" placeholder="Age">
+      <div class="error" id="ageError"></div>
+    </div>
+
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Email Address">
+      <div class="error" id="emailError"></div>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="password" placeholder="Create Password">
+      <div class="strength" id="strengthBar"></div>
+      <div class="error" id="passwordError"></div>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="confirmPassword" placeholder="Confirm Password">
+      <div class="error" id="confirmError"></div>
+    </div>
+
+    <button type="submit">Enter The Arena</button>
+
+    <div class="success-message" id="successMessage">
+      Registration Successful! Welcome to the Arena.
+    </div>
+    <button type="button" id="enterArenaBtn" style="display:none;" onclick="enterArena()">Enter The Arena</button>
+
+
+    <button type="button" class="back-btn" onclick="goBack()">← Back</button>
+
+
+  </form>
+</div>
+
+<script>
+
+const form = document.getElementById("joinForm");
+const strengthBar = document.getElementById("strengthBar");
+
+const players = JSON.parse(localStorage.getItem("players")) || [];
+
+/* PASSWORD STRENGTH */
+document.getElementById("password").addEventListener("input", function(){
+  const val = this.value;
+  let strength = 0;
+
+  if(val.length >= 6) strength++;
+  if(/[A-Z]/.test(val)) strength++;
+  if(/[0-9]/.test(val)) strength++;
+  if(/[^A-Za-z0-9]/.test(val)) strength++;
+
+  strengthBar.style.width = (strength * 25) + "%";
+
+  if(strength <=1) strengthBar.style.background="red";
+  else if(strength==2) strengthBar.style.background="orange";
+  else if(strength==3) strengthBar.style.background="yellow";
+  else strengthBar.style.background="lime";
+});
+
+
+/* FORM VALIDATION */
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let valid = true;
+
+  const name = document.getElementById("name").value.trim();
+  const age = document.getElementById("age").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+
+  document.querySelectorAll(".error").forEach(el=>el.textContent="");
+
+  if(name.length < 3){
+    document.getElementById("nameError").textContent="Name must be at least 3 characters.";
+    valid=false;
+  }
+
+  if(age < 18){
+    document.getElementById("ageError").textContent="You must be 18+ to enter.";
+    valid=false;
+  }
+
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(!email.match(emailPattern)){
+    document.getElementById("emailError").textContent="Invalid email address.";
+    valid=false;
+  }
+
+  if(password.length < 6){
+    document.getElementById("passwordError").textContent="Password must be at least 6 characters.";
+    valid=false;
+  }
+
+  if(password !== confirmPassword){
+    document.getElementById("confirmError").textContent="Passwords do not match.";
+    valid=false;
+  }
+
+  if(valid){
+    players.push({name,email});
+    localStorage.setItem("players", JSON.stringify(players));
+
+    document.getElementById("successMessage").style.display="block";
+    form.reset();
+    strengthBar.style.width="0%";
+  }
+
+});
+function enterArena(){
+  window.location.href = "enterarena.html";
+}
+function goBack(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

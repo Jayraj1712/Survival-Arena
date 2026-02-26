@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Survival Arena | High Stakes Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --accent:#00f5d4;
+  --danger:#ff005c;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:rgba(15,15,26,0.95);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  font-size:1.5rem;
+  font-weight:bold;
+}
+
+.nav-buttons{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+
+.nav-btn{
+  padding:10px 20px;
+  border-radius:25px;
+  text-decoration:none;
+  color:#fff;
+  border:1px solid var(--accent);
+  transition:0.3s;
+  font-weight:bold;
+  font-size:1rem;
+}
+
+.nav-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+.register{
+  background:var(--danger);
+  border:none;
+}
+
+.register:hover{
+  background:var(--accent);
+}
+
+/* ================= HERO ================= */
+.hero{
+  height:100vh;
+  margin-top:70px;
+  background:linear-gradient(135deg,#0f0f1a,#1f1f3a);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  overflow:hidden;
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:3rem;
+  color:var(--accent);
+  animation: glowText 2s infinite alternate;
+}
+
+.hero p{
+  margin:20px 0;
+  max-width:700px;
+  font-size:1.2rem;
+}
+
+.hero-image-container{
+  margin-top:30px;
+  width:550px;
+  max-width:90%;
+  height:350px;
+  overflow:hidden;
+  border-radius:25px;
+  animation: float 4s ease-in-out infinite, glow 2s infinite alternate;
+  box-shadow: 0 0 50px rgba(0,245,212,0.5);
+}
+
+.hero-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:25px;
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover{
+  transform:scale(1.05);
+}
+
+@keyframes glowText{
+  from{ text-shadow:0 0 15px var(--accent);}
+  to{ text-shadow:0 0 30px var(--accent),0 0 40px var(--accent);}
+}
+
+@keyframes float{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-20px);}
+  100%{ transform: translateY(0px);}
+}
+
+@keyframes glow{
+  0%{ box-shadow:0 0 30px rgba(0,245,212,0.3);}
+  50%{ box-shadow:0 0 50px rgba(0,245,212,0.7);}
+  100%{ box-shadow:0 0 30px rgba(0,245,212,0.3);}
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:80px 10%;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+  font-size:2rem;
+  color:var(--accent);
+}
+
+/* ================= GAME CARDS ================= */
+.games{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:15px;
+  transition:0.4s;
+  transform:translateY(30px);
+  opacity:0;
+  cursor:pointer;
+}
+
+.card.visible{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 20px var(--accent);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:15px;
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform:scale(1.05);
+}
+
+.card h3{
+  margin-bottom:15px;
+  color:var(--danger);
+}
+
+/* ================= LEADERBOARD ================= */
+.leaderboard{
+  max-width:600px;
+  margin:auto;
+}
+
+.leaderboard ul{
+  list-style:none;
+}
+
+.leaderboard li{
+  background:var(--card);
+  padding:15px;
+  margin:10px 0;
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  transition:0.3s;
+}
+
+.leaderboard li:hover{
+  box-shadow:0 0 15px var(--accent);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem;}
+  .hero p{font-size:1rem;}
+  .hero-image-container{height:250px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Survival Arena</div>
+  <div class="nav-buttons">
+    <!-- Leaderboard button moved to the top -->
+    <a href="leaderboard.html " class="nav-btn">Leaderboard</a>
+    <a href="#games" class="nav-btn">Game Challenges</a>
+    <a href="login.html" class="nav-btn">Login</a>
+    <a href="joinnow.html" class="nav-btn register">Register</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Survival Arena</h1>
+  <p>Only the strongest survive. Compete in extreme challenges, earn points, and dominate the leaderboard.</p>
+
+  <!-- Animated Squid Game Image -->
+  <div class="hero-image-container">
+    <img src="https://images.hdqwalls.com/wallpapers/squid-game-3b.jpg" 
+         alt="Squid Game Arena" class="hero-image">
+  </div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+  <h2 class="section-title">Game Challenges</h2>
+  <div class="games">
+
+    <div class="card" onclick="window.location.href='redlight.html'">
+      <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420" alt="Red Light Game">
+      <h3>Red Light Escape</h3>
+      <p>Move strategically and stop instantly when danger appears.</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='glassbridge.html'">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Glass Bridge">
+      <h3>Glass Bridge</h3>
+      <p>Choose wisely. One wrong step could eliminate you.</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='memorytile.html'">
+      <img src="https://dl.myminifactory.com/object-assets/5e9c7760b84df/images/720X720-20200419-163304-1.jpg" alt="Memory Game">
+      <h3>Memory Tiles</h3>
+      <p>Test your memory under extreme pressure.</p>
+    </div>
+
+    <div class="card" onclick="window.location.href='finalduel.html'">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e" alt="Final Duel">
+      <h3>Final Duel</h3>
+      <p>The last two standing compete in a final intense battle.</p>
+    </div>
+
+  </div>
+</section>
+
+
+
+<script>
+/* Scroll Reveal Animation */
+const cards = document.querySelectorAll('.card');
+
+window.addEventListener('scroll', ()=>{
+  const trigger = window.innerHeight * 0.85;
+  cards.forEach(card=>{
+    const top = card.getBoundingClientRect().top;
+    if(top < trigger){
+      card.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

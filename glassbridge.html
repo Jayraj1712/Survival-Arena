@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glass Bridge | Survival Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f1a;
+  --tile:#1a1a2e;
+  --safe:#00f5d4;
+  --danger:#ff005c;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px;
+  min-height:100vh;
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  color:var(--safe);
+  margin:20px 0;
+  text-align:center;
+}
+
+/* BACK BUTTON */
+.back-btn{
+  align-self:flex-start;
+  margin-bottom:20px;
+  padding:8px 16px;
+  border:none;
+  border-radius:20px;
+  background:transparent;
+  color:var(--safe);
+  border:1px solid var(--safe);
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:bold;
+}
+
+.back-btn:hover{
+  background:var(--safe);
+  color:#000;
+  box-shadow:0 0 10px var(--safe);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(6, 60px);
+  grid-gap:10px;
+  margin-top:20px;
+}
+
+.tile{
+  width:60px;
+  height:60px;
+  background:var(--tile);
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  color:var(--text);
+  user-select:none;
+}
+
+.tile:hover{
+  transform:scale(1.1);
+}
+
+.message{
+  margin-top:30px;
+  font-size:1.2rem;
+  font-weight:bold;
+  color:var(--safe);
+}
+
+.restart-btn{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:30px;
+  background:var(--safe);
+  color:#000;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.restart-btn:hover{
+  background:var(--danger);
+  color:#fff;
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+
+<h1>Glass Bridge Challenge</h1>
+<p>Click the safe tiles to cross. One wrong step and you fall!</p>
+
+<div class="grid" id="grid"></div>
+<div class="message" id="message"></div>
+<button class="restart-btn" onclick="startGame()">Restart</button>
+
+<script>
+const grid = document.getElementById("grid");
+const message = document.getElementById("message");
+
+let tiles = [];
+let safeTiles = [];
+let crossed = 0;
+
+function startGame(){
+  grid.innerHTML = "";
+  message.textContent = "";
+  tiles = [];
+  safeTiles = [];
+  crossed = 0;
+
+  for(let i=0;i<36;i++){
+    const tile = document.createElement("div");
+    tile.classList.add("tile","safe");
+    tile.dataset.index = i;
+    tile.textContent = "";
+    grid.appendChild(tile);
+    tiles.push(tile);
+  }
+
+  while(safeTiles.length < 12){
+    const idx = Math.floor(Math.random()*36);
+    if(!safeTiles.includes(idx)){
+      safeTiles.push(idx);
+    }
+  }
+
+  tiles.forEach(tile=>{
+    tile.addEventListener("click",()=>{
+      const idx = parseInt(tile.dataset.index);
+      if(safeTiles.includes(idx)){
+        tile.style.background = "var(--safe)";
+        crossed++;
+        if(crossed === safeTiles.length){
+          message.textContent = "You crossed safely! Victory!";
+        }
+      } else {
+        tile.style.background = "var(--danger)";
+        message.textContent = "You fell! Try again.";
+        tiles.forEach(t=>t.style.pointerEvents="none");
+      }
+    });
+  });
+}
+
+// Initialize game
+startGame();
+
+// BACK FUNCTION
+function goBack(){
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

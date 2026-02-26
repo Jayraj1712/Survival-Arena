@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Duel | Survival Arena</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --accent:#00f5d4;
+  --danger:#ff005c;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:rgba(15,15,26,0.95);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  font-size:1.5rem;
+  font-weight:bold;
+}
+
+.nav-buttons{
+  display:flex;
+  gap:15px;
+}
+
+.nav-btn{
+  padding:10px 20px;
+  border-radius:25px;
+  text-decoration:none;
+  color:#fff;
+  border:1px solid var(--accent);
+  transition:0.3s;
+  font-weight:bold;
+  font-size:1rem;
+}
+
+.nav-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+.register{
+  background:var(--danger);
+  border:none;
+}
+
+.register:hover{
+  background:var(--accent);
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  margin-top:70px;
+  background:linear-gradient(135deg,#0f0f1a,#1f1f3a);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:3rem;
+  color:var(--accent);
+  animation: glowText 2s infinite alternate;
+}
+
+.hero p{
+  margin:20px 0;
+  max-width:700px;
+  font-size:1.2rem;
+}
+
+/* Hero Image */
+.hero-image-container{
+  margin-top:30px;
+  width:550px;
+  max-width:90%;
+  height:350px;
+  overflow:hidden;
+  border-radius:25px;
+  animation: float 4s ease-in-out infinite, glow 2s infinite alternate;
+  box-shadow:0 0 50px rgba(255,0,92,0.5);
+}
+
+.hero-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:25px;
+  transition: transform 0.5s ease;
+}
+
+.hero-image:hover{
+  transform:scale(1.05);
+}
+
+/* Animations */
+@keyframes glowText{
+  from{ text-shadow:0 0 15px var(--accent);}
+  to{ text-shadow:0 0 30px var(--accent),0 0 40px var(--accent);}
+}
+
+@keyframes float{
+  0%{ transform: translateY(0px);}
+  50%{ transform: translateY(-20px);}
+  100%{ transform: translateY(0px);}
+}
+
+@keyframes glow{
+  0%{ box-shadow:0 0 30px rgba(255,0,92,0.3);}
+  50%{ box-shadow:0 0 50px rgba(255,0,92,0.7);}
+  100%{ box-shadow:0 0 30px rgba(255,0,92,0.3);}
+}
+
+/* Section */
+section{
+  padding:80px 10%;
+}
+
+/* Back Button */
+.back-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 25px;
+  background:var(--danger);
+  color:#fff;
+  font-weight:bold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.back-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem;}
+  .hero p{font-size:1rem;}
+  .hero-image-container{height:250px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Survival Arena</div>
+  <div class="nav-buttons">
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="#finalDuel" class="nav-btn">Final Duel</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="finalDuel">
+  <h1>Final Duel</h1>
+  <p>The last two players face off in an intense high-stakes battle. Only one will survive!</p>
+
+  <div class="hero-image-container">
+    <img src="https://www.tomsguide.fr/content/uploads/sites/2/2021/10/squid-game-combat-final-710x399.jpeg" 
+         alt="Final Duel" class="hero-image">
+  </div>
+
+  <a href="index.html" class="back-btn">← Back to Games</a>
+</section>
+
+</body>
+</html>

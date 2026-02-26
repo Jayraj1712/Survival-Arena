@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leaderboard | Survival Arena</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --accent:#00f5d4;
+  --danger:#ff005c;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:rgba(15,15,26,0.95);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  font-size:1.5rem;
+  font-weight:bold;
+}
+
+.nav-buttons{
+  display:flex;
+  gap:15px;
+}
+
+.nav-btn{
+  padding:10px 20px;
+  border-radius:25px;
+  text-decoration:none;
+  color:#fff;
+  border:1px solid var(--accent);
+  transition:0.3s;
+  font-weight:bold;
+  font-size:1rem;
+}
+
+.nav-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+.register{
+  background:var(--danger);
+  border:none;
+}
+
+.register:hover{
+  background:var(--accent);
+}
+
+/* HERO */
+.hero{
+  height:50vh;
+  margin-top:70px;
+  background:linear-gradient(135deg,#0f0f1a,#1f1f3a);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:3rem;
+  color:var(--accent);
+  animation: glowText 2s infinite alternate;
+}
+
+.hero p{
+  margin:10px 0;
+  font-size:1.2rem;
+}
+
+/* Leaderboard Section */
+.leaderboard{
+  max-width:600px;
+  margin:50px auto;
+  text-align:center;
+}
+
+.leaderboard ul{
+  list-style:none;
+  padding:0;
+}
+
+.leaderboard li{
+  background:var(--card);
+  margin:10px 0;
+  padding:15px 20px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+  font-size:1.1rem;
+  color:var(--text);
+  transition:0.4s;
+  border-left:5px solid var(--accent);
+}
+
+.leaderboard li:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 20px var(--accent);
+}
+
+.rank{
+  font-family:'Orbitron',sans-serif;
+  color:var(--danger);
+}
+
+/* Glow Animation */
+@keyframes glowText{
+  from{ text-shadow:0 0 15px var(--accent);}
+  to{ text-shadow:0 0 30px var(--accent),0 0 40px var(--accent);}
+}
+
+/* Back Button */
+.back-btn{
+  display:inline-block;
+  margin-top:30px;
+  padding:12px 25px;
+  background:var(--danger);
+  color:#fff;
+  font-weight:bold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+
+.back-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero h1{font-size:2.2rem;}
+  .hero p{font-size:1rem;}
+  .leaderboard li{font-size:1rem; padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">Survival Arena</div>
+  <div class="nav-buttons">
+    <a href="index.html" class="nav-btn">Home</a>
+    <a href="index.html#games" class="nav-btn">Game Challenges</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Leaderboard</h1>
+  <p>Check out the top players dominating the Survival Arena!</p>
+</section>
+
+<!-- Leaderboard -->
+<section class="leaderboard">
+  <ul id="leaderboardList">
+    <li><span class="rank">#1</span> <span>PlayerOne</span> <span>980 pts</span></li>
+    <li><span class="rank">#2</span> <span>ShadowNinja</span> <span>920 pts</span></li>
+    <li><span class="rank">#3</span> <span>RedFox</span> <span>870 pts</span></li>
+    <li><span class="rank">#4</span> <span>GhostWolf</span> <span>830 pts</span></li>
+    <li><span class="rank">#5</span> <span>BlueTiger</span> <span>790 pts</span></li>
+  </ul>
+
+  <a href="index.html" class="back-btn">← Back to Games</a>
+</section>
+
+</body>
+</html>

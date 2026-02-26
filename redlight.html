@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Light Escape | Survival Arena</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --green:#00ff88;
+  --red:#ff005c;
+  --accent:#00f5d4;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f0f1a,#1c1c3c);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.container{
+  background:var(--card);
+  width:100%;
+  max-width:600px;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(0,245,212,0.2);
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  margin-bottom:20px;
+  color:var(--accent);
+}
+
+.status{
+  font-size:1.5rem;
+  font-weight:bold;
+  margin:20px 0;
+}
+
+.green{ color:var(--green); }
+.red{ color:var(--red); }
+
+.progress-container{
+  width:100%;
+  background:#333;
+  height:20px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:var(--green);
+  transition:0.2s;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  margin:10px;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.move-btn{
+  background:var(--accent);
+}
+
+.move-btn:hover{
+  background:var(--green);
+  transform:scale(1.1);
+}
+
+.start-btn{
+  background:var(--green);
+}
+
+.start-btn:hover{
+  transform:scale(1.1);
+}
+
+.back-btn{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+}
+
+.back-btn:hover{
+  background:var(--accent);
+  color:#000;
+}
+
+.message{
+  margin-top:20px;
+  font-size:1.2rem;
+  font-weight:bold;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Red Light Escape</h1>
+
+  <p>Reach 100% progress without moving during Red Light!</p>
+
+  <div class="status" id="statusText">Press Start</div>
+
+  <div class="progress-container">
+    <div class="progress" id="progressBar"></div>
+  </div>
+
+  <button class="start-btn" onclick="startGame()">Start Game</button>
+  <button class="move-btn" onclick="movePlayer()">MOVE</button>
+
+  <div class="message" id="message"></div>
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+</div>
+
+<script>
+
+let isGreen = false;
+let progress = 0;
+let gameActive = false;
+let lightInterval;
+
+const statusText = document.getElementById("statusText");
+const progressBar = document.getElementById("progressBar");
+const message = document.getElementById("message");
+
+function startGame(){
+  progress = 0;
+  progressBar.style.width = "0%";
+  message.textContent = "";
+  gameActive = true;
+  switchLight();
+  lightInterval = setInterval(switchLight, 2000);
+}
+
+function switchLight(){
+  isGreen = !isGreen;
+  if(isGreen){
+    statusText.textContent = "GREEN LIGHT";
+    statusText.className = "status green";
+  } else {
+    statusText.textContent = "RED LIGHT";
+    statusText.className = "status red";
+  }
+}
+
+function movePlayer(){
+  if(!gameActive) return;
+
+  if(isGreen){
+    progress += 10;
+    progressBar.style.width = progress + "%";
+
+    if(progress >= 100){
+      winGame();
+    }
+  } else {
+    loseGame();
+  }
+}
+
+function winGame(){
+  clearInterval(lightInterval);
+  gameActive = false;
+  statusText.textContent = "YOU SURVIVED!";
+  statusText.className = "status green";
+  message.textContent = "Congratulations! You won the game.";
+}
+
+function loseGame(){
+  clearInterval(lightInterval);
+  gameActive = false;
+  statusText.textContent = "ELIMINATED!";
+  statusText.className = "status red";
+  message.textContent = "You moved during Red Light!";
+}
+
+function goBack(){
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>

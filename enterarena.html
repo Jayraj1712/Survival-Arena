@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter The Arena</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0f1a;
+  --card:#1a1a2e;
+  --accent:#00f5d4;
+  --danger:#ff005c;
+  --success:#00ff88;
+  --text:#ffffff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#0f0f1a,#1c1c3c);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.container{
+  background:var(--card);
+  padding:40px;
+  border-radius:20px;
+  width:100%;
+  max-width:600px;
+  box-shadow:0 0 30px rgba(0,245,212,0.3);
+  animation: fadeIn 1s ease-in-out;
+}
+
+h1{
+  font-family:'Orbitron',sans-serif;
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+.challenge{
+  font-size:1.2rem;
+  margin:20px 0;
+  min-height:40px;
+}
+
+.countdown{
+  font-size:2.5rem;
+  margin:20px 0;
+  color:var(--danger);
+  font-weight:bold;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin:10px;
+}
+
+button:hover{
+  background:var(--danger);
+  color:white;
+  transform:scale(1.1);
+}
+
+.result{
+  font-size:1.3rem;
+  margin-top:20px;
+  font-weight:bold;
+}
+
+.win{
+  color:var(--success);
+}
+
+.lose{
+  color:var(--danger);
+}
+
+.back-btn{
+  background:transparent;
+  border:1px solid var(--accent);
+  color:var(--accent);
+}
+
+.back-btn:hover{
+  background:var(--accent);
+  color:black;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Enter The Arena</h1>
+
+  <div class="challenge" id="challengeText">
+    Press Start to receive your survival challenge.
+  </div>
+
+  <div class="countdown" id="countdown"></div>
+
+  <button onclick="startGame()">Start Challenge</button>
+
+  <div class="result" id="result"></div>
+
+  <button class="back-btn" onclick="goHome()">← Back to Home</button>
+
+</div>
+
+<script>
+
+const challenges = [
+  "Stand still for 3 seconds.",
+  "Click the button exactly when timer hits 0.",
+  "Survive the random fate decision.",
+  "Test your reaction speed.",
+  "Only luck can save you now."
+];
+
+function startGame(){
+
+  document.getElementById("result").textContent = "";
+  document.getElementById("challengeText").textContent =
+      challenges[Math.floor(Math.random()*challenges.length)];
+
+  let time = 3;
+  const countdownEl = document.getElementById("countdown");
+  countdownEl.textContent = time;
+
+  const timer = setInterval(()=>{
+
+    time--;
+    countdownEl.textContent = time;
+
+    if(time === 0){
+      clearInterval(timer);
+      decideFate();
+    }
+
+  },1000);
+}
+
+function decideFate(){
+
+  const survived = Math.random() > 0.5;
+  const result = document.getElementById("result");
+
+  if(survived){
+    result.textContent = "You Survived This Round! +500 Points";
+    result.className = "result win";
+  }else{
+    result.textContent = "Eliminated! Better Luck Next Time.";
+    result.className = "result lose";
+  }
+}
+
+function goHome(){
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
